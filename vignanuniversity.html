@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vignan - Smart Education</title>
+    
+    <!-- vignan university -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #138808; /* blue */
+            --secondary: #FF9933; /* light blue */
+            --dark: #000080; /* white */
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .language-selector {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        /* Login Section */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #0f6c0a;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #e68a00;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            padding: 20px 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-msg {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        /* Timetable Styles */
+        .timetable-view {
+            margin-bottom: 20px;
+        }
+        
+        .timetable-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .timetable-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .timetable-table th, .timetable-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .timetable-table th {
+            background: #f2f2f2;
+            font-weight: 600;
+        }
+        
+        .timetable-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        /* Smart Classroom Tools */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .tool-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* Analytics Styles */
+        .chart-container {
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Notification Styles */
+        .notification {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .notification-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .notification-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .notification-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .notification-icon {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Dark Mode Support */
+        body.dark-mode {
+            background-color: #222;
+            color: #f8f9fa;
+        }
+        
+        body.dark-mode .card {
+            background: #333;
+            color: #f8f9fa;
+        }
+        
+        body.dark-mode .card-header {
+            background: #444;
+            border-bottom-color: #555;
+        }
+        
+        body.dark-mode .timetable-table th, 
+        body.dark-mode .timetable-table td {
+            border-color: #555;
+        }
+        
+        body.dark-mode .timetable-table th {
+            background: #444;
+        }
+        
+        body.dark-mode .timetable-table tr:nth-child(even) {
+            background: #3a3a3a;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .header, .tabs, .dashboard-header {
+                display: none;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>vignan university</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#" onclick="showAbout()">About</a>
+                <a href="#" onclick="showFeatures()">Features</a>
+                <a href="#" onclick="showContact()">Contact</a>
+                <select class="language-selector" id="languageSelector" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h2 id="loginTitle">Login to vignan university</h2>
+                <p id="loginSubtitle">Smart Education vignan</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userRole" id="roleLabel">Select Role</label>
+                    <select id="userRole" class="form-control">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Admin/Principal</option>
+                        <option value="parent">Parent</option>
+                        <option value="hod">HOD</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="username" id="usernameLabel">Username/Mobile</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter username or mobile">
+                </div>
+                <div class="form-group">
+                    <label for="password" id="passwordLabel">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-block" id="loginBtn">Login</button>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" id="forgotPassLink">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="welcome-msg" id="welcomeMsg">Welcome, User</h1>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div>
+                        <div id="userName">User Name</div>
+                        <div id="userRoleDisplay">Role</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('dashboardTab')">Dashboard</div>
+                <div class="tab" onclick="showTab('timetableTab')">Timetable</div>
+                <div class="tab" onclick="showTab('classroomTab')">Smart Classroom</div>
+                <div class="tab" onclick="showTab('analyticsTab')">Analytics</div>
+                <div class="tab" onclick="showTab('notificationsTab')">Notifications</div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statClasses">24</div>
+                        <div class="stat-label" id="statClassesLabel">Classes This Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statAttendance">92%</div>
+                        <div class="stat-label" id="statAttendanceLabel">Attendance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statAssignments">5</div>
+                        <div class="stat-label" id="statAssignmentsLabel">Pending Assignments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statNotifications">3</div>
+                        <div class="stat-label" id="statNotificationsLabel">New Notifications</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="todayScheduleTitle">Today's Schedule</h3>
+                        <a href="#" onclick="showTab('timetableTab')" id="viewFullTimetable">View Full Timetable</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="todaySchedule">
+                            <p>9:00 AM - Mathematics - Room 201</p>
+                            <p>10:30 AM - Science - Room 305</p>
+                            <p>12:00 PM - Lunch Break</p>
+                            <p>1:00 PM - Social Studies - Room 102</p>
+                            <p>2:30 PM - English - Room 401</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h3 id="liveClassTitle">Live Classes</h3>
+                        <p id="liveClassDesc">Join your virtual classroom</p>
+                        <button class="btn" id="joinClassBtn">Join Class</button>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-book"></i></div>
+                        <h3 id="studyMaterialTitle">Study Materials</h3>
+                        <p id="studyMaterialDesc">Access notes and resources</p>
+                        <button class="btn" id="accessMaterialBtn">Access</button>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-tasks"></i></div>
+                        <h3 id="assignmentsTitle">Assignments</h3>
+                        <p id="assignmentsDesc">View and submit assignments</p>
+                        <button class="btn" id="viewAssignmentsBtn">View</button>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3 id="performanceTitle">Performance</h3>
+                        <p id="performanceDesc">Track your academic progress</p>
+                        <button class="btn" id="viewPerformanceBtn">View</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timetable Tab -->
+            <div id="timetableTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="timetableTitle">Class Timetable</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="timetable-view">
+                            <div class="timetable-controls">
+                                <button class="btn" id="tableViewBtn">Table View</button>
+                                <button class="btn" id="gridViewBtn">Grid View</button>
+                                <button class="btn" id="calendarViewBtn">Calendar View</button>
+                                <button class="btn btn-secondary" id="downloadTimetableBtn">Download</button>
+                            </div>
+                            
+                            <div id="tableView">
+                                <table class="timetable-table">
+                                    <thead>
+                                        <tr>
+                                            <th id="timeHeader">Time</th>
+                                            <th id="mondayHeader">Monday</th>
+                                            <th id="tuesdayHeader">Tuesday</th>
+                                            <th id="wednesdayHeader">Wednesday</th>
+                                            <th id="thursdayHeader">Thursday</th>
+                                            <th id="fridayHeader">Friday</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>9:00 - 10:00</td>
+                                            <td>Mathematics</td>
+                                            <td>Science</td>
+                                            <td>English</td>
+                                            <td>Mathematics</td>
+                                            <td>Social Studies</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10:00 - 11:00</td>
+                                            <td>Science</td>
+                                            <td>Mathematics</td>
+                                            <td>Hindi</td>
+                                            <td>Science</td>
+                                            <td>English</td>
+                                        </tr>
+                                        <tr>
+                                            <td>11:00 - 12:00</td>
+                                            <td>English</td>
+                                            <td>Social Studies</td>
+                                            <td>Mathematics</td>
+                                            <td>Hindi</td>
+                                            <td>Science</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12:00 - 1:00</td>
+                                            <td colspan="5">Lunch Break</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1:00 - 2:00</td>
+                                            <td>Social Studies</td>
+                                            <td>English</td>
+                                            <td>Science</td>
+                                            <td>Social Studies</td>
+                                            <td>Mathematics</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2:00 - 3:00</td>
+                                            <td>Hindi</td>
+                                            <td>Physical Education</td>
+                                            <td>Social Studies</td>
+                                            <td>English</td>
+                                            <td>Art</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="gridView" style="display: none;">
+                                <div class="tools-grid">
+                                    <div class="tool-card">
+                                        <h3>Mathematics</h3>
+                                        <p>Monday, Wednesday, Friday<br>9:00 - 10:00 AM</p>
+                                    </div>
+                                    <div class="tool-card">
+                                        <h3>Science</h3>
+                                        <p>Monday, Tuesday, Thursday<br>10:00 - 11:00 AM</p>
+                                    </div>
+                                    <div class="tool-card">
+                                        <h3>English</h3>
+                                        <p>Monday, Tuesday, Thursday<br>11:00 - 12:00 PM</p>
+                                    </div>
+                                    <div class="tool-card">
+                                        <h3>Social Studies</h3>
+                                        <p>Monday, Wednesday, Friday<br>1:00 - 2:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="calendarView" style="display: none;">
+                                <div id="calendar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Classroom Tab -->
+            <div id="classroomTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="classroomToolsTitle">Smart Classroom Tools</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-video"></i></div>
+                                <h3 id="liveClassCardTitle">Live Classes</h3>
+                                <p id="liveClassCardDesc">Join or create live classes</p>
+                                <button class="btn" id="joinLiveClassBtn">Join Class</button>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-file-alt"></i></div>
+                                <h3 id="lessonMaterialTitle">Lesson Materials</h3>
+                                <p id="lessonMaterialDesc">Upload and access resources</p>
+                                <button class="btn" id="uploadMaterialBtn">Upload</button>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-clipboard-check"></i></div>
+                                <h3 id="assignmentsCardTitle">Assignments</h3>
+                                <p id="assignmentsCardDesc">Create and manage assignments</p>
+                                <button class="btn" id="createAssignmentBtn">Create</button>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-poll"></i></div>
+                                <h3 id="quizzesTitle">Quizzes</h3>
+                                <p id="quizzesDesc">Create and take quizzes</p>
+                                <button class="btn" id="takeQuizBtn">Take Quiz</button>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-user-check"></i></div>
+                                <h3 id="attendanceTitle">Attendance</h3>
+                                <p id="attendanceDesc">Track student attendance</p>
+                                <button class="btn" id="markAttendanceBtn">Mark Attendance</button>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-bullhorn"></i></div>
+                                <h3 id="announcementsTitle">Announcements</h3>
+                                <p id="announcementsDesc">Make important announcements</p>
+                                <button class="btn" id="makeAnnouncementBtn">Announce</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analyticsTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="analyticsTitle">Education Analytics</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label" id="avgAttendanceLabel">Average Attendance</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">78%</div>
+                                <div class="stat-label" id="assignmentCompletionLabel">Assignment Completion</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">92%</div>
+                                <div class="stat-label" id="resourceUtilizationLabel">Resource Utilization</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">4.2</div>
+                                <div class="stat-label" id="avgPerformanceLabel">Avg. Performance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div id="notificationsTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="notificationsTitle">Notifications</h3>
+                        <button class="btn" id="markAllReadBtn">Mark All as Read</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="notification notification-info">
+                            <div class="notification-icon"><i class="fas fa-info-circle"></i></div>
+                            <div>
+                                <strong id="classUpdateTitle">Class Update</strong>
+                                <p id="classUpdateMsg">Tomorrow's Mathematics class is moved to Room 305.</p>
+                                <small id="classUpdateTime">2 hours ago</small>
+                            </div>
+                        </div>
+                        
+                        <div class="notification notification-warning">
+                            <div class="notification-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div>
+                                <strong id="assignmentReminderTitle">Assignment Reminder</strong>
+                                <p id="assignmentReminderMsg">Science assignment is due tomorrow.</p>
+                                <small id="assignmentReminderTime">5 hours ago</small>
+                            </div>
+                        </div>
+                        
+                        <div class="notification notification-success">
+                            <div class="notification-icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <strong id="newMaterialTitle">New Material</strong>
+                                <p id="newMaterialMsg">New study material for English is now available.</p>
+                                <small id="newMaterialTime">1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                loginTitle: "Login to Shiksha Bharat",
+                loginSubtitle: "Smart Education for Atmanirbhar Bharat",
+                roleLabel: "Select Role",
+                usernameLabel: "Username/Mobile",
+                passwordLabel: "Password",
+                loginBtn: "Login",
+                forgotPassLink: "Forgot Password?",
+                welcomeMsg: "Welcome, User",
+                statClassesLabel: "Classes This Week",
+                statAttendanceLabel: "Attendance",
+                statAssignmentsLabel: "Pending Assignments",
+                statNotificationsLabel: "New Notifications",
+                todayScheduleTitle: "Today's Schedule",
+                viewFullTimetable: "View Full Timetable",
+                liveClassTitle: "Live Classes",
+                liveClassDesc: "Join your virtual classroom",
+                joinClassBtn: "Join Class",
+                studyMaterialTitle: "Study Materials",
+                studyMaterialDesc: "Access notes and resources",
+                accessMaterialBtn: "Access",
+                assignmentsTitle: "Assignments",
+                assignmentsDesc: "View and submit assignments",
+                viewAssignmentsBtn: "View",
+                performanceTitle: "Performance",
+                performanceDesc: "Track your academic progress",
+                viewPerformanceBtn: "View",
+                timetableTitle: "Class Timetable",
+                tableViewBtn: "Table View",
+                gridViewBtn: "Grid View",
+                calendarViewBtn: "Calendar View",
+                downloadTimetableBtn: "Download",
+                timeHeader: "Time",
+                mondayHeader: "Monday",
+                tuesdayHeader: "Tuesday",
+                wednesdayHeader: "Wednesday",
+                thursdayHeader: "Thursday",
+                fridayHeader: "Friday",
+                classroomToolsTitle: "Smart Classroom Tools",
+                liveClassCardTitle: "Live Classes",
+                liveClassCardDesc: "Join or create live classes",
+                joinLiveClassBtn: "Join Class",
+                lessonMaterialTitle: "Lesson Materials",
+                lessonMaterialDesc: "Upload and access resources",
+                uploadMaterialBtn: "Upload",
+                assignmentsCardTitle: "Assignments",
+                assignmentsCardDesc: "Create and manage assignments",
+                createAssignmentBtn: "Create",
+                quizzesTitle: "Quizzes",
+                quizzesDesc: "Create and take quizzes",
+                takeQuizBtn: "Take Quiz",
+                attendanceTitle: "Attendance",
+                attendanceDesc: "Track student attendance",
+                markAttendanceBtn: "Mark Attendance",
+                announcementsTitle: "Announcements",
+                announcementsDesc: "Make important announcements",
+                makeAnnouncementBtn: "Announce",
+                analyticsTitle: "Education Analytics",
+                avgAttendanceLabel: "Average Attendance",
+                assignmentCompletionLabel: "Assignment Completion",
+                resourceUtilizationLabel: "Resource Utilization",
+                avgPerformanceLabel: "Avg. Performance",
+                notificationsTitle: "Notifications",
+                markAllReadBtn: "Mark All as Read",
+                classUpdateTitle: "Class Update",
+                classUpdateMsg: "Tomorrow's Mathematics class is moved to Room 305.",
+                classUpdateTime: "2 hours ago",
+                assignmentReminderTitle: "Assignment Reminder",
+                assignmentReminderMsg: "Science assignment is due tomorrow.",
+                assignmentReminderTime: "5 hours ago",
+                newMaterialTitle: "New Material",
+                newMaterialMsg: "New study material for English is now available.",
+                newMaterialTime: "1 day ago"
+            },
+            hi: {
+                loginTitle: "शिक्षा भारत में लॉग इन करें",
+                loginSubtitle: "आत्मनिर्भर भारत के लिए स्मार्ट शिक्षा",
+                roleLabel: "भूमिका चुनें",
+                usernameLabel: "उपयोगकर्ता नाम/मोबाइल",
+                passwordLabel: "पासवर्ड",
+                loginBtn: "लॉग इन",
+                forgotPassLink: "पासवर्ड भूल गए?",
+                welcomeMsg: "स्वागत है, उपयोगकर्ता",
+                statClassesLabel: "इस सप्ताह की कक्षाएं",
+                statAttendanceLabel: "उपस्थिति",
+                statAssignmentsLabel: "लंबित असाइनमेंट",
+                statNotificationsLabel: "नई सूचनाएं",
+                todayScheduleTitle: "आज का कार्यक्रम",
+                viewFullTimetable: "पूर्ण समय सारणी देखें",
+                liveClassTitle: "लाइव कक्षाएं",
+                liveClassDesc: "अपनी वर्चुअल कक्षा में शामिल हों",
+                joinClassBtn: "कक्षा में शामिल हों",
+                studyMaterialTitle: "अध्ययन सामग्री",
+                studyMaterialDesc: "नोट्स और संसाधनों तक पहुंचें",
+                accessMaterialBtn: "एक्सेस करें",
+                assignmentsTitle: "असाइनमेंट",
+                assignmentsDesc: "असाइनमेंट देखें और जमा करें",
+                viewAssignmentsBtn: "देखें",
+                performanceTitle: "प्रदर्शन",
+                performanceDesc: "अपनी शैक्षणिक प्रगति ट्रैक करें",
+                viewPerformanceBtn: "देखें",
+                timetableTitle: "कक्षा समय सारणी",
+                tableViewBtn: "टेबल दृश्य",
+                gridViewBtn: "ग्रिड दृश्य",
+                calendarViewBtn: "कैलेंडर दृश्य",
+                downloadTimetableBtn: "डाउनलोड",
+                timeHeader: "समय",
+                mondayHeader: "सोमवार",
+                tuesdayHeader: "मंगलवार",
+                wednesdayHeader: "बुधवार",
+                thursdayHeader: "गुरुवार",
+                fridayHeader: "शुक्रवार",
+                classroomToolsTitle: "स्मार्ट क्लासरूम टूल",
+                liveClassCardTitle: "लाइव कक्षाएं",
+                liveClassCardDesc: "लाइव कक्षाओं में शामिल हों या बनाएं",
+                joinLiveClassBtn: "कक्षा में शामिल हों",
+                lessonMaterialTitle: "पाठ सामग्री",
+                lessonMaterialDesc: "सामग्री अपलोड और एक्सेस करें",
+                uploadMaterialBtn: "अपलोड",
+                assignmentsCardTitle: "असाइनमेंट",
+                assignmentsCardDesc: "असाइनमेंट बनाएं और प्रबंधित करें",
+                createAssignmentBtn: "बनाएं",
+                quizzesTitle: "प्रश्नोत्तरी",
+                quizzesDesc: "प्रश्नोत्तरी बनाएं और लें",
+                takeQuizBtn: "प्रश्नोत्तरी लें",
+                attendanceTitle: "उपस्थिति",
+                attendanceDesc: "छात्र उपस्थिति ट्रैक करें",
+                markAttendanceBtn: "उपस्थिति चिह्नित करें",
+                announcementsTitle: "घोषणाएं",
+                announcementsDesc: "महत्वपूर्ण घोषणाएं करें",
+                makeAnnouncementBtn: "घोषित करें",
+                analyticsTitle: "शिक्षा विश्लेषण",
+                avgAttendanceLabel: "औसत उपस्थिति",
+                assignmentCompletionLabel: "असाइनमेंट पूर्ति",
+                resourceUtilizationLabel: "संसाधन उपयोग",
+                avgPerformanceLabel: "औसत प्रदर्शन",
+                notificationsTitle: "सूचनाएं",
+                markAllReadBtn: "सभी को पढ़ा चिह्नित करें",
+                classUpdateTitle: "कक्षा अपडेट",
+                classUpdateMsg: "कल की गणित कक्षा को कमरा 305 में स्थानांतरित कर दिया गया है।",
+                classUpdateTime: "2 घंटे पहले",
+                assignmentReminderTitle: "असाइनमेंट अनुस्मारक",
+                assignmentReminderMsg: "विज्ञान असाइनमेंट कल देय है।",
+                assignmentReminderTime: "5 घंटे पहले",
+                newMaterialTitle: "नई सामग्री",
+                newMaterialMsg: "अंग्रेजी के लिए नई अध्ययन सामग्री अब उपलब्ध है।",
+                newMaterialTime: "1 दिन पहले"
+            },
+            te: {
+                loginTitle: "శిక్షా భారత్‌లో లాగిన్ అవ్వండి",
+                loginSubtitle: "ఆత్మనిర్భర భారతం కోసం స్మార్ట్ విద్య",
+                roleLabel: "పాత్రను ఎంచుకోండి",
+                usernameLabel: "వినియోగదారు పేరు/మొబైల్",
+                passwordLabel: "పాస్‌వర్డ్",
+                loginBtn: "లాగిన్",
+                forgotPassLink: "పాస్‌వర్డ్ మర్చిపోయారా?",
+                welcomeMsg: "స్వాగతం, వినియోగదారు",
+                statClassesLabel: "ఈ వారపు తరగతులు",
+                statAttendanceLabel: "హాజరు",
+                statAssignmentsLabel: "పెండింగ్ అసైన్‌మెంట్లు",
+                statNotificationsLabel: "కొత్త నోటిఫికేషన్లు",
+                todayScheduleTitle: "ఈ రోజు షెడ్యూల్",
+                viewFullTimetable: "పూర్తి టైమ్‌టేబుల్‌ను వీక్షించండి",
+                liveClassTitle: "ప్రత్యక్ష తరగతులు",
+                liveClassDesc: "మీ వర్చువల్ తరగతిలో చేరండి",
+                joinClassBtn: "తరగతిలో చేరండి",
+                studyMaterialTitle: "అధ్యయన పదార్థాలు",
+                studyMaterialDesc: "నోట్స్ మరియు వనరులను యాక్సెస్ చేయండి",
+                accessMaterialBtn: "యాక్సెస్ చేయండి",
+                assignmentsTitle: "అసైన్‌మెంట్లు",
+                assignmentsDesc: "అసైన్‌మెంట్లను వీక్షించండి మరియు సమర్పించండి",
+                viewAssignmentsBtn: "వీక్షించండి",
+                performanceTitle: "పనితీరు",
+                performanceDesc: "మీ విద్యా పురోగతిని ట్రాక్ చేయండి",
+                viewPerformanceBtn: "వీక్షించండి",
+                timetableTitle: "తరగతి టైమ్‌టేబుల్",
+                tableViewBtn: "టేబుల్ వ్యూ",
+                gridViewBtn: "గ్రిడ్ వ్యూ",
+                calendarViewBtn: "క్యాలెండర్ వ్యూ",
+                downloadTimetableBtn: "డౌన్‌లోడ్",
+                timeHeader: "సమయం",
+                mondayHeader: "సోమవారం",
+                tuesdayHeader: "మంగళవారం",
+                wednesdayHeader: "బుధవారం",
+                thursdayHeader: "గురువారం",
+                fridayHeader: "శుక్రవారం",
+                classroomToolsTitle: "స్మార్ట్ తరగతి సాధనాలు",
+                liveClassCardTitle: "ప్రత్యక్ష తరగతులు",
+                liveClassCardDesc: "ప్రత్యక్ష తరగతులలో చేరండి లేదా సృష్టించండి",
+                joinLiveClassBtn: "తరగతిలో చేరండి",
+                lessonMaterialTitle: "పాఠ్య పదార్థాలు",
+                lessonMaterialDesc: "పదార్థాలను అప్‌లోడ్ చేయండి మరియు యాక్సెస్ చేయండి",
+                uploadMaterialBtn: "అప్‌లోడ్ చేయండి",
+                assignmentsCardTitle: "అసైన్‌మెంట్లు",
+                assignmentsCardDesc: "అసైన్‌మెంట్లను సృష్టించండి మరియు నిర్వహించండి",
+                createAssignmentBtn: "సృష్టించండి",
+                quizzesTitle: "క్విజ్‌లు",
+                quizzesDesc: "క్విజ్‌లను సృష్టించండి మరియు తీసుకోండి",
+                takeQuizBtn: "క్విజ్ తీసుకోండి",
+                attendanceTitle: "హాజరు",
+                attendanceDesc: "విద్యార్థి హాజరును ట్రాక్ చేయండి",
+                markAttendanceBtn: "హాజరును మార్క్ చేయండి",
+                announcementsTitle: "ప్రకటనలు",
+                announcementsDesc: "ముఖ్యమైన ప్రకటనలు చేయండి",
+                makeAnnouncementBtn: "ప్రకటించండి",
+                analyticsTitle: "విద్య అనలిటిక్స్",
+                avgAttendanceLabel: "సగటు హాజరు",
+                assignmentCompletionLabel: "అసైన్‌మెంట్ పూర్తి",
+                resourceUtilizationLabel: "వనరుల వినియోగం",
+                avgPerformanceLabel: "సగటు పనితీరు",
+                notificationsTitle: "నోటిఫికేషన్లు",
+                markAllReadBtn: "అన్నింటినీ చదివినట్లు మార్క్ చేయండి",
+                classUpdateTitle: "తరగతి నవీకరణ",
+                classUpdateMsg: "రేపటి గణిత తరగతి గది 305కి మార్చబడింది.",
+                classUpdateTime: "2 గంటల క్రితం",
+                assignmentReminderTitle: "అసైన్‌మెంట్ రిమైండర్",
+                assignmentReminderMsg: "సైన్స్ అసైన్‌మెంట్ రేపు రావడం ఉంది.",
+                assignmentReminderTime: "5 గంటల క్రితం",
+                newMaterialTitle: "కొత్త మెటీరియల్",
+                newMaterialMsg: "ఇంగ్లీష్ కోసం కొత్త అధ్యయన పదార్థం ఇప్పుడు అందుబాటులో ఉంది.",
+                newMaterialTime: "1 రోజు క్రితం"
+            },
+            ta: {
+                loginTitle: "ஷிக்ஷா பாரத்தில் உள்நுழைக",
+                loginSubtitle: "ஆத்மநிர்஭ர பாரத்திற்கான ஸ்மார்ட் கல்வி",
+                roleLabel: "பாத்திரத்தைத் தேர்ந்தெடுக்கவும்",
+                usernameLabel: "பயனர்பெயர்/மொபைல்",
+                passwordLabel: "கடவுச்சொல்",
+                loginBtn: "உள்நுழைக",
+                forgotPassLink: "கடவுச்சொல்லை மறந்துவிட்டீர்களா?",
+                welcomeMsg: "வரவேற்கிறோம், பயனர்",
+                statClassesLabel: "இந்த வாரத்தின் வகுப்புகள்",
+                statAttendanceLabel: "கலந்துகொள்ளல்",
+                statAssignmentsLabel: "நிலுவையில் உள்ள பணிகள்",
+                statNotificationsLabel: "புதிய அறிவிப்புகள்",
+                todayScheduleTitle: "இன்றைய அட்டவணை",
+                viewFullTimetable: "முழு நேரஅட்டவணையைக் காண",
+                liveClassTitle: "நேரடி வகுப்புகள்",
+                liveClassDesc: "உங்கள் மெய்நிகர் வகுப்பில் சேர",
+                joinClassBtn: "வகுப்பில் சேர",
+                studyMaterialTitle: "பாட பொருட்கள்",
+                studyMaterialDesc: "குறிப்புகள் மற்றும் வளங்களை அணுக",
+                accessMaterialBtn: "அணுக",
+                assignmentsTitle: "பணிகள்",
+                assignmentsDesc: "பணிகளைக் காண மற்றும் சமர்ப்பிக்க",
+                viewAssignmentsBtn: "காண",
+                performanceTitle: "செயல்திறன்",
+                performanceDesc: "உங்கள் கல்வி முன்னேற்றத்தைக் கண்காணிக்கவும்",
+                viewPerformanceBtn: "காண",
+                timetableTitle: "வகுப்பு நேரஅட்டவணை",
+                tableViewBtn: "அட்டவணை காட்சி",
+                gridViewBtn: "கட்டக காட்சி",
+                calendarViewBtn: "நாட்காட்டி காட்சி",
+                downloadTimetableBtn: "பதிவிறக்க",
+                timeHeader: "நேரம்",
+                mondayHeader: "திங்கள்",
+                tuesdayHeader: "செவ்வாய்",
+                wednesdayHeader: "புதன்",
+                thursdayHeader: "வியாழன்",
+                fridayHeader: "வெள்ளி",
+                classroomToolsTitle: "ஸ்மார்ட் வகுப்பறை கருவிகள்",
+                liveClassCardTitle: "நேரடி வகுப்புகள்",
+                liveClassCardDesc: "நேரடி வகுப்புகளில் சேர அல்லது உருவாக்க",
+                joinLiveClassBtn: "வகுப்பில் சேர",
+                lessonMaterialTitle: "பாட பொருட்கள்",
+                lessonMaterialDesc: "பொருட்களை பதிவேற்றி அணுக",
+                uploadMaterialBtn: "பதிவேற்ற",
+                assignmentsCardTitle: "பணிகள்",
+                assignmentsCardDesc: "பணிகளை உருவாக்கி நிர்வகி",
+                createAssignmentBtn: "உருவாக்க",
+                quizzesTitle: "வினாடி வினாக்கள்",
+                quizzesDesc: "வினாடி வினாக்களை உருவாக்கி எடு",
+                takeQuizBtn: "வினாடி வினா எடு",
+                attendanceTitle: "கலந்துகொள்ளல்",
+                attendanceDesc: "மாணவர் கலந்துகொள்ளலைக் கண்காணிக்கவும்",
+                markAttendanceBtn: "கலந்துகொள்ளலைக் குறிக்கவும்",
+                announcementsTitle: "அறிவிப்புகள்",
+                announcementsDesc: "முக்கியமான அறிவிப்புகளைச் செய்யவும்",
+                makeAnnouncementBtn: "அறிவிக்கவும்",
+                analyticsTitle: "கல்வி பகுப்பாய்வு",
+                avgAttendanceLabel: "சராசரி கலந்துகொள்ளல்",
+                assignmentCompletionLabel: "பணி முடிவு",
+                resourceUtilizationLabel: "வள பயன்பாடு",
+                avgPerformanceLabel: "சராசரி செயல்திறன்",
+                notificationsTitle: "அறிவிப்புகள்",
+                markAllReadBtn: "அனைத்தையும் படித்ததாகக் குறிக்கவும்",
+                classUpdateTitle: "வகுப்பு புதுப்பிப்பு",
+                classUpdateMsg: "நாளை கணித வகுப்பு அறை 305க்கு மாற்றப்பட்டுள்ளது.",
+                classUpdateTime: "2 மணி நேரத்திற்கு முன்",
+                assignmentReminderTitle: "பணி நினைவூட்டல்",
+                assignmentReminderMsg: "அறிவியல் பணி நாளை திரும்பும்.",
+                assignmentReminderTime: "5 மணி நேரத்திற்கு முன்",
+                newMaterialTitle: "புதிய பொருள்",
+                newMaterialMsg: "ஆங்கிலத்திற்கான புதிய பாட பொருள் இப்போது கிடைக்கிறது.",
+                newMaterialTime: "1 நாள் முன்"
+            }
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const currentDate = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = currentDate.toLocaleDateString('en-US', options);
+            
+            // Initialize calendar
+            const calendarEl = document.getElementById('calendar');
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                height: 'auto',
+                events: [
+                    { title: 'Mathematics Exam', date: '2023-10-15' },
+                    { title: 'Science Project Due', date: '2023-10-18' },
+                    { title: 'Parent-Teacher Meeting', date: '2023-10-20' }
+                ]
+            });
+            calendar.render();
+            
+            // Initialize charts
+            const attendanceCtx = document.getElementById('attendanceChart').getContext('2d');
+            const attendanceChart = new Chart(attendanceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+                    datasets: [{
+                        label: 'Attendance %',
+                        data: [85, 92, 88, 90, 87],
+                        backgroundColor: 'rgba(19, 136, 8, 0.2)',
+                        borderColor: 'rgba(19, 136, 8, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 70,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            const performanceChart = new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mathematics', 'Science', 'English', 'Social Studies', 'Hindi'],
+                    datasets: [{
+                        label: 'Performance Score',
+                        data: [85, 78, 92, 88, 76],
+                        backgroundColor: [
+                            'rgba(19, 136, 8, 0.7)',
+                            'rgba(255, 153, 51, 0.7)',
+                            'rgba(0, 0, 128, 0.7)',
+                            'rgba(255, 153, 51, 0.7)',
+                            'rgba(19, 136, 8, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(19, 136, 8, 1)',
+                            'rgba(255, 153, 51, 1)',
+                            'rgba(0, 0, 128, 1)',
+                            'rgba(255, 153, 51, 1)',
+                            'rgba(19, 136, 8, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 50,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const role = document.getElementById('userRole').value;
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username && password) {
+                    // Simulate login
+                    document.getElementById('loginSection').style.display = 'none';
+                    document.getElementById('dashboard').style.display = 'block';
+                    
+                    // Set user info
+                    document.getElementById('userName').textContent = username;
+                    document.getElementById('userRoleDisplay').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+                    document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
+                    
+                    // Update welcome message based on role
+                    const welcomeMsg = document.getElementById('welcomeMsg');
+                    if (role === 'admin') {
+                        welcomeMsg.textContent = 'Welcome, Administrator';
+                    } else if (role === 'teacher') {
+                        welcomeMsg.textContent = 'Welcome, Teacher';
+                    } else if (role === 'student') {
+                        welcomeMsg.textContent = 'Welcome, Student';
+                    } else if (role === 'parent') {
+                        welcomeMsg.textContent = 'Welcome, Parent';
+                    } else if (role === 'hod') {
+                        welcomeMsg.textContent = 'Welcome, Head of Department';
+                    }
+                }
+            });
+        });
+
+        // Tab navigation
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Timetable view toggles
+        document.getElementById('tableViewBtn').addEventListener('click', function() {
+            document.getElementById('tableView').style.display = 'block';
+            document.getElementById('gridView').style.display = 'none';
+            document.getElementById('calendarView').style.display = 'none';
+        });
+
+        document.getElementById('gridViewBtn').addEventListener('click', function() {
+            document.getElementById('tableView').style.display = 'none';
+            document.getElementById('gridView').style.display = 'block';
+            document.getElementById('calendarView').style.display = 'none';
+        });
+
+        document.getElementById('calendarViewBtn').addEventListener('click', function() {
+            document.getElementById('tableView').style.display = 'none';
+            document.getElementById('gridView').style.display = 'none';
+            document.getElementById('calendarView').style.display = 'block';
+        });
+
+        // Language change
+        function changeLanguage() {
+            const selectedLanguage = document.getElementById('languageSelector').value;
+            const translation = translations[selectedLanguage];
+            
+            // Update all translatable elements
+            Object.keys(translation).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translation[key];
+                }
+            });
+        }
+
+        // Logout function
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'flex';
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+        }
+
+        // Additional functions for the About, Features, and Contact links
+        function showAbout() {
+            alert('vignan university - Smart Education for vignan university\n\nA comprehensive educational management system designed for Indian institutions to support digital learning, timetable management, and administrative tasks. Built with vignan university  to empower Indian education.');
+        }
+
+        function showFeatures() {
+            alert('Key Features:\n\n• Smart Timetable Scheduling\n• Live Virtual Classes\n• Assignment Management\n• Performance Analytics\n• Multi-language Support\n• Mobile-Friendly Design\n• Offline Capabilities\n• Parental Access\n• Attendance Tracking\n• Resource Management');
+        }
+
+        function showContact() {
+            alert('Contact Us:\n\nEmail: support@vignanuniversity.edu\nPhone: +91 12345 67890\nAddress: vignan university,vadlamudi, India');
+        }
+    </script>
+</body>
+</html>
